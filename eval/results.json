@@ -1,0 +1,228 @@
+{
+  "selfConsistency": [
+    {
+      "genre": "afrobeats",
+      "allPass": 1,
+      "meanScore": 1
+    },
+    {
+      "genre": "amapiano",
+      "allPass": 1,
+      "meanScore": 1
+    },
+    {
+      "genre": "afrohouse",
+      "allPass": 1,
+      "meanScore": 1
+    }
+  ],
+  "confusion": [
+    {
+      "source": "afrobeats",
+      "scored_as": {
+        "afrobeats": {
+          "allPass": 1,
+          "meanScore": 1
+        },
+        "amapiano": {
+          "allPass": 0,
+          "meanScore": 0.3100000000000003
+        },
+        "afrohouse": {
+          "allPass": 0,
+          "meanScore": 0.5555555555555567
+        }
+      }
+    },
+    {
+      "source": "amapiano",
+      "scored_as": {
+        "afrobeats": {
+          "allPass": 0,
+          "meanScore": 0.255
+        },
+        "amapiano": {
+          "allPass": 1,
+          "meanScore": 1
+        },
+        "afrohouse": {
+          "allPass": 0,
+          "meanScore": 0.11222222222222199
+        }
+      }
+    },
+    {
+      "source": "afrohouse",
+      "scored_as": {
+        "afrobeats": {
+          "allPass": 0,
+          "meanScore": 0.5833333333333341
+        },
+        "amapiano": {
+          "allPass": 0,
+          "meanScore": 0.19999999999999962
+        },
+        "afrohouse": {
+          "allPass": 1,
+          "meanScore": 1
+        }
+      }
+    }
+  ],
+  "sensitivity": [
+    {
+      "mutation": "remove backbeat on beat 2",
+      "genre": "afrobeats",
+      "rule": "backbeat",
+      "detected": 1
+    },
+    {
+      "mutation": "remove backbeat on beat 2",
+      "genre": "amapiano",
+      "rule": "backbeat",
+      "detected": 1
+    },
+    {
+      "mutation": "remove backbeat on beat 2",
+      "genre": "afrohouse",
+      "rule": "backbeat",
+      "detected": 1
+    },
+    {
+      "mutation": "tempo +30 BPM",
+      "genre": "afrobeats",
+      "rule": "tempo",
+      "detected": 1
+    },
+    {
+      "mutation": "tempo +30 BPM",
+      "genre": "amapiano",
+      "rule": "tempo",
+      "detected": 1
+    },
+    {
+      "mutation": "tempo +30 BPM",
+      "genre": "afrohouse",
+      "rule": "tempo",
+      "detected": 1
+    },
+    {
+      "mutation": "insert out-of-key pitch",
+      "genre": "afrobeats",
+      "rule": "bass_in_key",
+      "detected": 1
+    },
+    {
+      "mutation": "insert out-of-key pitch",
+      "genre": "afrohouse",
+      "rule": "bass_in_key",
+      "detected": 1
+    },
+    {
+      "mutation": "insert out-of-key pitch",
+      "genre": "amapiano",
+      "rule": "logdrum_in_key",
+      "detected": 1
+    },
+    {
+      "mutation": "flatten velocities (machine-gun)",
+      "genre": "afrobeats",
+      "rule": "hat_dynamics",
+      "detected": 1
+    },
+    {
+      "mutation": "flatten velocities (machine-gun)",
+      "genre": "amapiano",
+      "rule": "shaker_dynamics",
+      "detected": 1
+    },
+    {
+      "mutation": "kick lands on backbeat",
+      "genre": "afrobeats",
+      "rule": "kick_clear_of_backbeat",
+      "detected": 1
+    },
+    {
+      "mutation": "drop kick on beat 3",
+      "genre": "afrohouse",
+      "rule": "kick_four",
+      "detected": 1
+    },
+    {
+      "mutation": "remove all percussion",
+      "genre": "afrobeats",
+      "rule": "perc_present",
+      "detected": 1
+    },
+    {
+      "mutation": "remove all percussion",
+      "genre": "afrohouse",
+      "rule": "perc_present",
+      "detected": 1
+    },
+    {
+      "mutation": "straighten swing to 0",
+      "genre": "amapiano",
+      "rule": "swing",
+      "detected": 1
+    },
+    {
+      "mutation": "log drum off the downbeat root",
+      "genre": "amapiano",
+      "rule": "logdrum_root",
+      "detected": 1
+    }
+  ],
+  "midiRoundTrip": [
+    {
+      "genre": "afrobeats",
+      "preserved": 1
+    },
+    {
+      "genre": "amapiano",
+      "preserved": 1
+    },
+    {
+      "genre": "afrohouse",
+      "preserved": 1
+    }
+  ],
+  "diversity": [
+    {
+      "genre": "afrobeats",
+      "distinct": 1,
+      "distinctKickPatterns": 63
+    },
+    {
+      "genre": "amapiano",
+      "distinct": 1,
+      "distinctKickPatterns": 4
+    },
+    {
+      "genre": "afrohouse",
+      "distinct": 1,
+      "distinctKickPatterns": 1
+    }
+  ],
+  "audio": {
+    "tempo": {
+      "cases": 26,
+      "within1_5BPM": 0.9615384615384616,
+      "octaveErrors": 0,
+      "misses": [
+        "114→76"
+      ],
+      "maxError": 38
+    },
+    "key": {
+      "cases": 24,
+      "exact": 0.9166666666666666,
+      "relativeMajorMinor": 0,
+      "fifthErrors": 2,
+      "misses": [
+        "C# major→G# major",
+        "D# major→A# major"
+      ]
+    }
+  }
+}
