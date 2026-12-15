@@ -8,6 +8,8 @@ Built by [Christian Okonkwo (ChukieXtra)](https://christianokonkwojnr.com), prod
 
 ## Web UI
 
+**Live: https://ccokonkwojnr-hue.github.io/afrobeat-studio-mcp/** (runs entirely in your browser; audio is never uploaded)
+
 ```bash
 npm install && npm run web      # http://localhost:4173 (or use the hosted version below)
 ```
