@@ -5,13 +5,17 @@
   "type": "module",
   "license": "MIT",
   "author": "Christian Okonkwo (ChukieXtra)",
-  "bin": { "afrobeat-studio-mcp": "dist/server.js" },
+  "bin": {
+    "afrobeat-studio-mcp": "dist/server.js"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "start": "node dist/server.js",
     "dev": "tsx src/server.ts",
     "test": "node --import tsx --test test/*.test.ts",
-    "eval": "tsx eval/run.ts"
+    "eval": "tsx eval/run.ts",
+    "web": "tsx src/web.ts",
+    "start:web": "node dist/web.js"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",

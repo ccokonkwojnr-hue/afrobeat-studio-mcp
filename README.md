@@ -6,6 +6,16 @@ An [MCP](https://modelcontextprotocol.io) server that lets Claude (or any MCP cl
 
 Built by [Christian Okonkwo (ChukieXtra)](https://christianokonkwojnr.com), producer and full-stack/AI builder. It reuses the mix-analysis logic from [CX Mix Translator](https://github.com/ccokonkwojnr-hue/cx-mix-translator), ported from the browser's Web Audio API to plain Node.
 
+## Web UI
+
+```bash
+npm install && npm run web      # http://localhost:4173
+```
+
+Generate a groove, see it as a step grid, audition it with a rough in-browser synth, read the per-rule pass/fail with reasons, and download the exact `.mid`. Drop a WAV bounce to get tempo, key, loudness and the six translation checks. Everything runs locally.
+
+![Afrobeat Studio UI](docs/ui.png)
+
 ## Tools
 
 | Tool | What it does |
@@ -24,7 +34,7 @@ Genres: `afrobeats`, `amapiano`, `afrohouse`. Same seed + params always reproduc
 ```bash
 npm install
 npm run build
-npm test          # 21 tests, including a real MCP client↔server run over stdio
+npm test          # 25 tests, including a real MCP client↔server run over stdio and the web API
 npm run eval      # writes eval/RESULTS.md
 ```
 
