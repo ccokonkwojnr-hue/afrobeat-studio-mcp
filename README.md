@@ -1,5 +1,7 @@
 # Afrobeat Studio MCP
 
+[![CI](https://github.com/ccokonkwojnr-hue/afrobeat-studio-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/ccokonkwojnr-hue/afrobeat-studio-mcp/actions/workflows/ci.yml)
+
 An [MCP](https://modelcontextprotocol.io) server that lets Claude (or any MCP client) **analyse a mix** and **generate Afrobeats / amapiano / afro-house MIDI grooves**, then **score them against explicit, editable genre rules**.
 
 Built by [Christian Okonkwo (ChukieXtra)](https://christianokonkwojnr.com), producer and full-stack/AI builder. It reuses the mix-analysis logic from [CX Mix Translator](https://github.com/ccokonkwojnr-hue/cx-mix-translator), ported from the browser's Web Audio API to plain Node.
@@ -87,6 +89,10 @@ eval/         reproducible evaluation harness
 - `critique_mix` is a heuristic risk check; it does not replace listening on real systems.
 - WAV input only for now (convert MP3/FLAC to WAV first).
 - Amapiano log-drum modelling is a simplified pitched-hit pattern (no glide/portamento).
+
+## Review the rules
+
+See [RULES_REVIEW.md](RULES_REVIEW.md): the judgement calls most worth a producer's second opinion.
 
 ## Roadmap
 
