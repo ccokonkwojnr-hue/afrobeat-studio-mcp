@@ -81,7 +81,7 @@
     <button id="gen">Generate</button>
     <button id="shuffle" class="ghost">New seed</button>
     <button id="play" class="ghost" disabled>▶ Play</button>
-    <a id="dl"><button class="ghost" id="dlb" disabled>Download .mid</button></a>
+    <button class="ghost" id="dlb" disabled>Download .mid</button>
     <span class="meta" id="meta"></span>
   </div>
   <div class="tabs" id="tabs"></div>
@@ -104,12 +104,13 @@
 </section>
 
 </main>
+<script src="app.js"></script>
 <script>
 const $ = (id) => document.getElementById(id);
 const NOTES = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
 $("key").innerHTML = '<option value="">genre default</option>' + NOTES.map((n) => `<option>${n}</option>`).join("");
 const ORDER = ["kick","snare","clap","hat","openhat","shaker","perc","logdrum","bass"];
-let cur = null, bar = 0, ctx = null, timer = null, playing = false;
+let dlQuery = null, cur = null, bar = 0, ctx = null, timer = null, playing = false;
 
 $("swingOn").onchange = () => { $("swing").disabled = !$("swingOn").checked; $("swingv").textContent = $("swingOn").checked ? $("swing").value : "genre default"; };
 $("swing").oninput = () => { $("swingv").textContent = $("swing").value; };
@@ -127,13 +128,12 @@ function query() {
 async function generate() {
   $("gerr").textContent = "";
   const q = query();
-  const r = await fetch("/api/groove?" + q);
-  const d = await r.json();
-  if (d.error) { $("gerr").textContent = d.error; return; }
+  let d;
+  try { d = AfrobeatStudio.groove(q); } catch (e) { $("gerr").textContent = e.message; return; }
   cur = d; bar = 0;
   $("seed").value = d.seed;           // lock the exact groove so download matches what is shown
   q.set("seed", d.seed);
-  $("dl").href = "/api/midi?" + q; $("dlb").disabled = false; $("play").disabled = false;
+  dlQuery = q; $("dlb").disabled = false; $("play").disabled = false;
   $("meta").textContent = `${d.bpm} BPM · ${d.key} · swing ${(+d.swing).toFixed(2)} · seed ${d.seed}`;
   renderTabs(); renderGrid(); renderRules();
 }
@@ -223,6 +223,11 @@ function stop() { playing = false; clearInterval(timer); $("play").textContent =
 $("gen").onclick = () => { stop(); generate(); };
 $("shuffle").onclick = () => { stop(); $("seed").value = ""; generate(); };
 $("play").onclick = togglePlay;
+$("dlb").onclick = () => {
+  const m = AfrobeatStudio.midi(dlQuery);
+  const url = URL.createObjectURL(new Blob([m.bytes], { type: "audio/midi" }));
+  const a = Object.assign(document.createElement("a"), { href: url, download: m.name }); a.click(); URL.revokeObjectURL(url);
+};
 $("genre").onchange = () => { $("seed").value = ""; };
 
 /* ---- mix analysis ---- */
@@ -237,9 +242,10 @@ const badge = (s) => `<span class="badge ${s === "ok" ? "b-ok" : s === "caution"
 
 async function analyze(f) {
   $("aerr").textContent = ""; $("result").innerHTML = '<div class="meta">Analysing ' + f.name + "…</div>";
-  const r = await fetch("/api/analyze", { method: "POST", body: f });
-  const d = await r.json();
-  if (d.error) { $("result").innerHTML = ""; $("aerr").textContent = d.error; return; }
+  await new Promise((r) => setTimeout(r, 30)); // let the "Analysing…" message paint
+  let d;
+  try { d = AfrobeatStudio.analyze(await f.arrayBuffer()); }
+  catch (e) { $("result").innerHTML = ""; $("aerr").textContent = e.message; return; }
   const a = d.analysis, c = d.critique;
   const tempo = a.tempo.bpm ? `${a.tempo.bpm}` : "n/a", key = a.key.key ?? "n/a";
   const stat = (v, l) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`;

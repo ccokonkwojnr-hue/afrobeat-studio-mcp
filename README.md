@@ -9,7 +9,7 @@ Built by [Christian Okonkwo (ChukieXtra)](https://christianokonkwojnr.com), prod
 ## Web UI
 
 ```bash
-npm install && npm run web      # http://localhost:4173
+npm install && npm run web      # http://localhost:4173 (or use the hosted version below)
 ```
 
 Generate a groove, see it as a step grid, audition it with a rough in-browser synth, read the per-rule pass/fail with reasons, and download the exact `.mid`. Drop a WAV bounce to get tempo, key, loudness and the six translation checks. Everything runs locally.

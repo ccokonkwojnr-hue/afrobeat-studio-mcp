@@ -1,7 +1,8 @@
 import { createServer, IncomingMessage, ServerResponse } from "node:http";
 import { readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { resolve } from "node:path";
 import { generateGroove } from "./groove/generate.js";
 import { evaluatePattern } from "./groove/evaluate.js";
 import { GENRES, GENRE_IDS } from "./groove/genres.js";
@@ -56,6 +57,10 @@ export function createWebServer() {
         res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
         return res.end(await readFile(join(root, "web", "index.html")));
       }
+      if (u.pathname === "/app.js") {
+        res.writeHead(200, { "content-type": "text/javascript" });
+        return res.end(await readFile(join(root, "web", "app.js")));
+      }
       if (u.pathname === "/api/rules") {
         return json(res, 200, GENRE_IDS.map((g) => ({
           genre: g, label: GENRES[g].label, bpm: GENRES[g].bpm,
@@ -94,7 +99,7 @@ export function createWebServer() {
   });
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const port = Number(process.env.PORT ?? 4173);
   createWebServer().listen(port, "127.0.0.1", () => console.log(`Afrobeat Studio UI: http://localhost:${port}`));
 }
