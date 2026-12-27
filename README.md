@@ -1,5 +1,5 @@
 # Afrobeat Studio MCP
-
+[![M8ven Score](https://m8ven.ai/badge/mcp/ccokonkwojnr-hue-afrobeat-studio-mcp-7h8puv?v=c9353761919eaf968615184c370cf7cb)](https://m8ven.ai/mcp/ccokonkwojnr-hue-afrobeat-studio-mcp-7h8puv?s=readme)
 [![CI](https://github.com/ccokonkwojnr-hue/afrobeat-studio-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/ccokonkwojnr-hue/afrobeat-studio-mcp/actions/workflows/ci.yml)
 
 An [MCP](https://modelcontextprotocol.io) server that lets Claude (or any MCP client) **analyse a mix** and **generate Afrobeats / amapiano / afro-house MIDI grooves**, then **score them against explicit, editable genre rules**.
